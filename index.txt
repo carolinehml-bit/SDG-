@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2030永續生活指南 | SDGs 17項目標</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --success: #34a853;
+            --dark: #202124;
+            --gray: #5f6368;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.8;
+            color: var(--dark);
+            background: var(--bg);
+        }
+
+       .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+       .stats-bar {
+            background: var(--white);
+            padding: 20px;
+            margin: -30px auto 40px;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+       .stat-item h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+       .stat-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+       .reset-btn {
+            background: #ea4335;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+       .reset-btn:hover {
+            background: #d33b2c;
+        }
+
+       .intro {
+            background: var(--white);
+            padding: 50px 20px;
+            margin: 40px 0;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+       .intro h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+       .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+       .intro-card {
+            padding: 20px;
+            background: var(--bg);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+        }
+
+       .example-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+       .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+       .goal-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+       .goal-card:hover {
+            transform: translateY(-4px);
+        }
+
+       .goal-header {
+            padding: 20px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+       .goal-header.num {
+            font-size: 2rem;
+            opacity: 0.3;
+            float: right;
+        }
+
+       .goal-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+       .goal-body {
+            padding: 24px;
+        }
+
+       .goal-desc {
+            color: var(--gray);
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+       .action-list {
+            list-style: none;
+        }
+
+       .action-item {
+            padding: 12px;
+            border: 1px solid #e8eaed;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+       .action-item:hover {
+            background: var(--bg);
+        }
+
+       .action-item.checked {
+            background: #e6f4ea;
+            border-color: var(--success);
+        }
+
+       .action-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+       .action-content {
+            flex: 1;
+        }
+
+       .tag {
+            background: var(--bg);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+       .carbon {
+            font-size: 0.8rem;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        /* SDG 顏色 */
+       .sdg1 { background: #e5243b; }
+       .sdg2 { background: #dda63a; }
+       .sdg3 { background: #4c9f38; }
+       .sdg4 { background: #c5192d; }
+       .sdg5 { background: #ff3a21; }
+       .sdg6 { background: #26bde2; }
+       .sdg7 { background: #fcc30b; }
+       .sdg8 { background: #a21942; }
+       .sdg9 { background: #fd6925; }
+       .sdg10 { background: #dd1367; }
+       .sdg11 { background: #fd9d24; }
+       .sdg12 { background: #bf8b2e; }
+       .sdg13 { background: #3f7e44; }
+       .sdg14 { background: #0a97d9; }
+       .sdg15 { background: #56c02b; }
+       .sdg16 { background: #00689d; }
+       .sdg17 { background: #19486a; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+           .goals-grid { grid-template-columns: 1fr; }
+           .stats-bar { margin: -20px 20px 40px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>2030永續生活指南</h1>
+            <p>17項 SDGs，從你家開始。每天一個小選擇，改變地球大未來</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stat-item">
+                <h3 id="totalCount">0</h3>
+                <p>今日完成行動</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="carbonCount">0</h3>
+                <p>累積減碳 kg</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="waterCount">0</h3>
+                <p>累積省水 公升</p>
+            </div>
+            <div class="stat-item">
+                <button class="reset-btn" onclick="resetAll()">重置今日打卡</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="intro">
+            <h2>為何會有 SDGs 的產生？</h2>
+            <p>SDGs 是聯合國 2015 年通過的「永續發展目標」，要集合全世界力量在 2030 年前解決最迫切的危機。</p>
+
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <h3>1. 氣候的影響</h3>
+                    <p>全球均溫已上升1.2°C，極端氣候成為常態。熱浪、暴雨、乾旱直接衝擊糧食安全與人命。</p>
+                </div>
+                <div class="intro-card">
+                    <h3>2. 環境的影響</h3>
+                    <p>地球資源消耗速度是再生速度的1.7倍。塑膠污染、生物滅絕、森林消失，下一代將無資源可用。</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <strong>台灣真實案例：</strong>2021年百年大旱，德基水庫蓄水率剩1.7%，新竹苗栗台中實施「供5停2」。農田停灌、科技業載水車備戰。這告訴我們：氣候變遷不是新聞標題，是水龍頭打開沒水的日常。
+            </div>
+        </section>
+
+        <section>
+            <h2 style="text-align:center; margin-bottom:20px; font-size:2rem;">17項目標 × 85個日常行動</h2>
+            <p style="text-align:center; color:var(--gray); margin-bottom:40px;">勾選你今天做到的行動，自動計算減碳量。資料存在你的瀏覽器，明天再來打卡</p>
+
+            <div class="goals-grid" id="goalsContainer">
+                <!-- JS 動態生成 -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 2030永續生活指南 | SDGs 從日常開始</p>
+            <p style="margin-top:8px; font-size:0.9rem;">資料來源：聯合國、行政院永續會、環境資訊中心</p>
+        </div>
+    </footer>
+
+    <script>
+        const sdgsData = [
+            {
+                num: 1, name: "消除貧窮", en: "No Poverty", color: "sdg1",
+                desc: "在各地消除一切形式的貧窮",
+                actions: [
+                    { tag: "家居", text: "整理二手衣物，捐給勵馨、伊甸基金會", carbon: 2.1, water: 0 },
+                    { tag: "環境", text: "參與食物銀行志工，減少食物浪費又助人", carbon: 1.5, water: 0 },
+                    { tag: "社區", text: "支持社區型小農，選擇公平交易產品", carbon: 0.8, water: 0 },
+                    { tag: "購物", text: "消費支持社企品牌，如喜憨兒烘焙坊", carbon: 0.5, water: 0 },
+                    { tag: "其他", text: "教導孩子理財觀念，從小懂珍惜資源", carbon: 0, water: 0 }
+                ]
+            },
+            {
+                num: 2, name: "消除飢餓", en: "Zero Hunger", color: "sdg2",
+                desc: "確保糧食安全，消除飢餓，促進永續農業",
+                actions: [
+                    { tag: "家居", text: "煮飯前先盤點冰箱，執行「清冰箱料理」", carbon: 2.5, water: 15 },
+                    { tag: "環境", text: "陽台種九層塔、地瓜葉，體驗食農教育", carbon: 0.3, water: 0 },
+                    { tag: "社區", text: "參加社區菜園認養，支持都市農耕", carbon: 0.6, water: 0 },
+                    { tag: "購物", text: "買醜蔬果，減少賣相不佳被丟棄的浪費", carbon: 1.2, water: 10 },
+                    { tag: "其他", text: "外食點菜量力而為，吃不完打包不浪費", carbon: 1.8, water: 8 }
+                ]
+            },
+            {
+                num: 3, name: "良好健康與福祉", en: "Good Health", color: "sdg3",
+                desc: "確保健康生活，促進各年齡層福祉",
+                actions: [
+                    { tag: "家居", text: "每天走8000步，用手機計步取代電梯", carbon: 0.4, water: 0 },
+                    { tag: "環境", text: "拒絕二手菸，支持無菸環境", carbon: 0, water: 0 },
+                    { tag: "社區", text: "參加社區免費健檢，定期量血壓", carbon: 0, water: 0 },
+                    { tag: "購物", text: "看營養標示，少買高糖高鈉加工食品", carbon: 0.7, water: 0 },
+                    { tag: "其他", text: "睡前1小時關手機，維持7小時睡眠", carbon: 0.1, water: 0 }
+                ]
+            },
+            {
+                num: 4, name: "優質教育", en: "Quality Education", color: "sdg4",
+                desc: "確保包容公平的優質教育，促進終身學習",
+                actions: [
+                    { tag: "家居", text: "每天親子共讀15分鐘，培養閱讀習慣", carbon: 0, water: 0 },
+                    { tag: "環境", text: "捐贈二手童書到偏鄉圖書館", carbon: 1.1, water: 0 },
+                    { tag: "社區", text: "參加社區大學課程，活到老學到老", carbon: 0.2, water: 0 },
+                    { tag: "購物", text: "選購有教育意義的玩具，少買3C產品", carbon: 3.5, water: 0 },
+                    { tag: "其他", text: "免費線上課程進修，如Coursera、均一", carbon: 0.3, water: 0 }
+                ]
+            },
+            {
+                num: 5, name: "性別平等", en: "Gender Equality", color: "sdg5",
+                desc: "實現性別平等，賦予所有女性權力",
+                actions: [
+                    { tag: "家居", text: "家務不分性別，夫妻輪流煮飯打掃", carbon: 0, water: 0 },
+                    { tag: "環境", text: "職場不講黃色笑話，尊重每位同事", carbon: 0, water: 0 },
+                    { tag: "社區", text: "支持女性創業品牌，參與婦女培力活動", carbon: 0.4, water: 0 },
+                    { tag: "購物", text: "拒買性別刻板印象玩具", carbon: 0.8, water: 0 },
+                    { tag: "其他", text: "教導孩子職業無性別，男生也能當護理師", carbon: 0, water: 0 }
+                ]
+            },
+            {
+                num: 6, name: "潔淨水與衛生", en: "Clean Water", color: "sdg6",
+                desc: "確保所有人都能享有水資源與衛生",
+                actions: [
+                    { tag: "家居", text: "刷牙用漱口杯，關水可省6公升/分鐘", carbon: 0, water: 12 },
+                    { tag: "環境", text: "一年參加1次淨溪淨灘，守護水源", carbon: 0.5, water: 0 },
+                    { tag: "社區", text: "推動大樓裝雨撲滿，回收雨水沖馬桶", carbon: 0.3, water: 50 },
+                    { tag: "購物", text: "選省水標章蓮蓬頭，省水30%", carbon: 0, water: 40 },
+                    { tag: "其他", text: "洗澡唱2首歌就結束，控制5分鐘內", carbon: 0.6, water: 60 }
+                ]
+            },
+            {
+                num: 7, name: "可負擔的潔淨能源", en: "Clean Energy", color: "sdg7",
+                desc: "確保永續、安全、現代化的能源",
+                actions: [
+                    { tag: "家居", text: "冷氣調28度+電風扇，月省10%電費", carbon: 4.2, water: 0 },
+                    { tag: "環境", text: "白天多用自然光，少開燈", carbon: 0.8, water: 0 },
+                    { tag: "社區", text: "管委會評估裝太陽能板，賣電回饋住戶", carbon: 15, water: 0 },
+                    { tag: "購物", text: "買1級能效家電，長期最省錢", carbon: 8.5, water: 0 },
+                    { tag: "其他", text: "拔掉不用的插頭，待機電力很可觀", carbon: 1.2, water: 0 }
+                ]
+            },
+            {
+                num: 8, name: "尊嚴就業與經濟成長", en: "Decent Work", color: "sdg8",
+                desc: "促進包容永續的經濟成長與就業",
+                actions: [
+                    { tag: "家居", text: "準時下班不加班，維持工作生活平衡", carbon: 0.5, water: 0 },
+                    { tag: "環境", text: "支持在地青年創業，買地方文創商品", carbon: 0.6, water: 0 },
+                    { tag: "社區", text: "雇用社區媽媽打掃，創造在地就業", carbon: 0, water: 0 },
+                    { tag: "購物", text: "拒買血汗工廠產品，查品牌勞權紀錄", carbon: 2.2, water: 0 },
+                    { tag: "其他", text: "進修第二專長，不怕AI取代", carbon: 0, water: 0 }
+                ]
+            },
+            {
+                num: 9, name: "產業創新與基礎設施", en: "Innovation", color: "sdg9",
+                desc: "建構具韌性的基礎建設，促進永續工業化",
+                actions: [
+                    { tag: "家居", text: "使用雲端發票，減少紙本浪費", carbon: 0.1, water: 1 },
+                    { tag: "環境", text: "支持共享交通，用YouBike取代短程計程車", carbon: 2.3, water: 0 },
+                    { tag: "社區", text: "參加公民科技社群，學用開放資料", carbon: 0, water: 0 },
+                    { tag: "購物", text: "優先選用台灣創新品牌，支持研發", carbon: 0.9, water: 0 },
+                    { tag: "其他", text: "老屋裝網路，提升數位平權", carbon: 0, water: 0 }
+                ]
+            },
+            {
+                num: 10, name: "減少不平等", en: "Reduced Inequalities", color: "sdg10",
+                desc: "減少國家內部與國家間不平等",
+                actions: [
+                    { tag: "家居", text: "教導孩子尊重移工，台灣很多家庭靠他們", carbon: 0, water: 0 },
+                    { tag: "環境", text: "無障礙空間不佔用，留給需要的人", carbon: 0, water: 0 },
+                    { tag: "社區", text: "參與新住民活動，認識多元文化", carbon: 0, water: 0 },
+                    { tag: "購物", text: "消費支持身障者庇護工場產品", carbon: 0.4, water: 0 },
+                    { tag: "其他", text: "網路留言不歧視，創造友善討論區", carbon: 0, water: 0 }
+                ]
+            },
+            {
+                num: 11, name: "永續城鄉", en: "Sustainable Cities", color: "sdg11",
+                desc: "建構包容、安全、韌性的永續城市",
+                actions: [
+                    { tag: "家居", text: "做好居家防災包，地震來不慌", carbon: 0, water: 0 },
+                    { tag: "環境", text: "搭大眾運輸，減少都市空污", carbon: 3.1, water: 0 },
+                    { tag: "社區", text: "參加社區營造，改造閒置空地變公園", carbon: 0.7, water: 0 },
+                    { tag: "購物", text: "逛傳統市場，支持在地經濟", carbon: 1.4, water: 0 },
+                    { tag: "其他", text: "垃圾不亂丟，維護市容靠你我", carbon: 0.2, water: 0 }
+                ]
+            },
+            {
+                num: 12, name: "責任消費與生產", en: "Responsible Consumption", color: "sdg12",
+                desc: "確保永續的消費與生產模式",
+                actions: [
+                    { tag: "家居", text: "食材分裝冷凍，先進先出不浪費", carbon: 2.8, water: 20 },
+                    { tag: "環境", text: "自備環保杯，年省365個紙杯", carbon: 4.6, water: 8 },
+                    { tag: "社區", text: "參加換物市集，讓閒置物品重生", carbon: 5.2, water: 0 },
+                    { tag: "購物", text: "買裸裝蔬果，拒絕過度包裝", carbon: 1.1, water: 0 },
+                    { tag: "其他", text: "壞掉先修再買，找街角維修站", carbon: 6.8, water: 0 }
+                ]
+            },
+            {
+                num: 13, name: "氣候行動", en: "Climate Action", color: "sdg13",
+                desc: "採取緊急行動對抗氣候變遷",
+                actions: [
+                    { tag: "家居", text: "一週一素，減碳7kg等於少開車56km", carbon: 7.0, water: 0 },
+                    { tag: "環境", text: "種樹或認養行道樹，增加都市綠覆率", carbon: 22, water: 0 },
+                    { tag: "社區", text: "響應Earth Hour，關燈一小時", carbon: 0.5, water: 0 },
+                    { tag: "購物", text: "選碳足跡少的在地食材，少買進口空運品", carbon: 3.4, water: 0 },
+                    { tag: "其他", text: "通勤2天改搭公車捷運，年減碳300kg", carbon: 1.2, water: 0 }
+                ]
+            },
+            {
+                num: 14, name: "保育海洋生態", en: "Life Below Water", color: "sdg14",
+                desc: "保育及永續利用海洋資源",
+                actions: [
+                    { tag: "家居", text: "少用含柔珠洗面乳，避免流入海洋", carbon: 0.1, water: 0 },
+                    { tag: "環境", text: "淨灘撿塑膠，守護海龜生存", carbon: 0.6, water: 0 },
+                    { tag: "社區", text: "支持社區清除海廢行動", carbon: 0.4, water: 0 },
+                    { tag: "購物", text: "買海鮮看海鮮指南，拒吃瀕危魚種", carbon: 0, water: 0 },
+                    { tag: "其他", text: "去海邊玩不擦會傷害珊瑚的防曬", carbon: 0, water: 0 }
+                ]
+            },
+            {
+                num: 15, name: "保育陸域生態", en: "Life on Land", color: "sdg15",
+                desc: "保育陸域生態，遏止生物多樣性喪失",
+                actions: [
+                    { tag: "家居", text: "陽台種蜜源植物，幫城市蜜蜂找食物", carbon: 0.2, water: 0 },
+                    { tag: "環境", text: "登山不餵食野生動物，維護生態平衡", carbon: 0, water: 0 },
+                    { tag: "社區", text: "參加移除外來種活動，如小花蔓澤蘭", carbon: 0.3, water: 0 },
+                    { tag: "購物", text: "買FSC認證衛生紙，不砍原始森林", carbon: 1.5, water: 5 },
+                    { tag: "其他", text: "遛狗繫牽繩，不干擾野生動物", carbon: 0, water: 0 }
+                ]
+            },
+            {
+                num: 16, name: "和平正義與制度", en: "Peace & Justice", color: "sdg16",
+                desc: "促進和平包容的社會，確保司法平等",
+                actions: [
+                    { tag: "家居", text: "家庭會議用溝通不用打罵", carbon: 0, water: 0 },
+                    { tag: "環境", text: "網路不轉傳未查證訊息，拒絕假新聞", carbon: 0, water: 0 },
+                    { tag: "社區", text: "參加社區治安會議，關心鄰里安全", carbon: 0, water: 0 },
+                    { tag: "購物", text: "拒買來路不明商品，不助長黑市", carbon: 0, water: 0 },
+                    { tag: "其他", text: "投票盡公民責任，監督政府施政", carbon: 0, water: 0 }
+                ]
+            },
+            {
+                num: 17, name: "夥伴關係", en: "Partnerships", color: "sdg17",
+                desc: "強化永續發展執行方法及全球夥伴關係",
+                actions: [
+                    { tag: "家居", text: "跟家人分享SDGs，一起訂減碳目標", carbon: 0.3, water: 0 },
+                    { tag: "環境", text: "加入環保團體志工，一個人走得快一群人走得遠", carbon: 0.5, water: 0 },
+                    { tag: "社區", text: "公司CSR活動主動參加，揪團淨灘", carbon: 0.8, water: 0 },
+                    { tag: "購物", text: "支持有揭露永續報告書的企業", carbon: 1.0, water: 0 },
+                    { tag: "其他", text: "分享這網站給5個朋友，擴散影響力", carbon: 0, water: 0 }
+                ]
+            }
+        ];
+
+        // 載入已儲存的打卡資料
+        let checkedItems = JSON.parse(localStorage.getItem('sdgsChecked') || '{}');
+        let today = new Date().toDateString();
+
+        // 如果日期變了，重置打卡
+        if (localStorage.getItem('sdgsDate')!== today) {
+            checkedItems = {};
+            localStorage.setItem('sdgsDate', today);
+            localStorage.setItem('sdgsChecked', '{}');
+        }
+
+        function renderGoals() {
+            const container = document.getElementById('goalsContainer');
+            container.innerHTML = sdgsData.map(goal => `
+                <div class="goal-card">
+                    <div class="goal-header ${goal.color}">
+                        <span class="num">${String(goal.num).padStart(2, '0')}</span>
+                        <h3>${goal.name}</h3>
+                        <p>${goal.en}</p>
+                    </div>
+                    <div class="goal-body">
+                        <p class="goal-desc">${goal.desc}</p>
+                        <div class="action-list">
+                            ${goal.actions.map((action, idx) => {
+                                const id = `sdg${goal.num}-${idx}`;
+                                const isChecked = checkedItems[id] || false;
+                                return `
+                                    <label class="action-item ${isChecked? 'checked' : ''}" for="${id}">
+                                        <input type="checkbox" id="${id}"
+                                               ${isChecked? 'checked' : ''}
+                                               onchange="toggleCheck('${id}', ${action.carbon}, ${action.water})">
+                                        <div class="action-content">
+                                            <span class="tag">${action.tag}</span>
+                                            <div>${action.text}</div>
+                                            ${action.carbon > 0 || action.water > 0?
+                                                `<div class="carbon">減碳 ${action.carbon}kg ${action.water > 0? '· 省水 '+action.water+'L' : ''}</div>`
+                                                : ''}
+                                        </div>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            updateStats();
+        }
+
+        function toggleCheck(id, carbon, water) {
+            checkedItems[id] =!checkedItems[id];
+            localStorage.setItem('sdgsChecked', JSON.stringify(checkedItems));
+
+            const label = document.querySelector(`label[for="${id}"]`);
+            if (checkedItems[id]) {
+                label.classList.add('checked');
+            } else {
+                label.classList.remove('checked');
+            }
+            updateStats();
+        }
+
+        function updateStats() {
+            let count = 0;
+            let totalCarbon = 0;
+            let totalWater = 0;
+
+            Object.keys(checkedItems).forEach(id => {
+                if (checkedItems[id]) {
+                    count++;
+                    const [sdgPart, actionIdx] = id.split('-');
+                    const sdgNum = parseInt(sdgPart.replace('sdg', ''));
+                    const action = sdgsData[sdgNum - 1].actions[actionIdx];
+                    totalCarbon += action.carbon;
+                    totalWater += action.water;
+                }
+            });
+
+            document.getElementById('totalCount').textContent = count;
+            document.getElementById('carbonCount').textContent = totalCarbon.toFixed(1);
+            document.getElementById('waterCount').textContent = totalWater;
+        }
+
+        function resetAll() {
+            if (confirm('確定要重置今天的所有打卡紀錄嗎？')) {
+                checkedItems = {};
+                localStorage.setItem('sdgsChecked', '{}');
+                renderGoals();
+            }
+        }
+
+        // 初始化
+        renderGoals();
+    </script>
+</body>
+</html>
